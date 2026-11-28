@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            background-color: #007bff;
+        }
+
+        ul {
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            list-style: none;
+            background-color: #eeeeee;
+            padding: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+        }
+
+        .edit-btn {
+            background-color: orange;
+        }
+
+        .delete-btn {
+            background-color: red;
+        }
+
+        .reset-btn {
+            background-color: #333;
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Todo List</h1>
+
+        <div class="input-box">
+            <input type="text" id="taskInput" placeholder="Enter your task">
+            <button onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+
+        <button class="reset-btn" onclick="resetList()">Reset</button>
+
+    </div>
+
+    <script>
+
+        var tasks = [];
+
+        // Create and Add Task
+        function addTask() {
+
+            var taskInput = document.getElementById("taskInput");
+            var taskName = taskInput.value;
+
+            if (taskName == "") {
+                alert("Please enter a task!");
+            }
+            else {
+                tasks.push(taskName);
+                taskInput.value = "";
+                displayTasks();
+            }
+        }
+
+        // Read and Display Tasks
+        function displayTasks() {
+
+            var taskList = document.getElementById("taskList");
+            taskList.innerHTML = "";
+
+            for (var i = 0; i < tasks.length; i++) {
+
+                var li = document.createElement("li");
+                li.innerHTML = tasks[i];
+
+                var editBtn = document.createElement("button");
+                editBtn.innerHTML = "Edit";
+                editBtn.className = "edit-btn";
+
+                editBtn.onclick = function(index) {
+                    return function() {
+                        editTask(index);
+                    };
+                }(i);
+
+                var deleteBtn = document.createElement("button");
+                deleteBtn.innerHTML = "Delete";
+                deleteBtn.className = "delete-btn";
+
+                deleteBtn.onclick = function(index) {
+                    return function() {
+                        deleteTask(index);
+                    };
+                }(i);
+
+                li.appendChild(editBtn);
+                li.appendChild(deleteBtn);
+
+                taskList.appendChild(li);
+            }
+        }
+
+        // Edit Task
+        function editTask(index) {
+
+            var newTask = prompt("Edit your task:", tasks[index]);
+
+            if (newTask != null && newTask != "") {
+                tasks[index] = newTask;
+                displayTasks();
+            }
+        }
+
+        // Delete Individual Task
+        function deleteTask(index) {
+
+            tasks.splice(index, 1);
+            displayTasks();
+        }
+
+        // Reset Entire List
+        function resetList() {
+
+            tasks = [];
+            displayTasks();
+        }
+
+    </script>
+
+</body>
+</html>
